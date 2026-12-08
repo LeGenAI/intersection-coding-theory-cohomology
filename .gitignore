@@ -37,8 +37,10 @@ __pycache__/
 /paper copy.tex
 /Formalization/Research/
 
-# Publish only the current manuscript-only replay; retain older runs locally
+# Publish the current replay and the earlier one kept as a record
 /Formalization/Verification/Comparator/receipts/*
 !/Formalization/Verification/Comparator/receipts/2026-08-28-afm-revision-181/
 !/Formalization/Verification/Comparator/receipts/2026-08-28-afm-revision-181/**
+!/Formalization/Verification/Comparator/receipts/2026-12-08-afm-revision-129/
+!/Formalization/Verification/Comparator/receipts/2026-12-08-afm-revision-129/**
 /Formalization/Verification/Comparator/receipts/*/tools/
