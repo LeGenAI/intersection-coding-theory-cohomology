@@ -1,8 +1,8 @@
 # Revision verification runner
 
 `verify_manuscript.py` is the authoritative verifier for the focused AFM
-artifact. It selects an explicit immutable list of 19 modular Comparator
-suites containing 181 exact declarations; unrelated JSON files cannot inflate
+artifact. It selects an explicit immutable list of 17 modular Comparator
+suites containing 129 exact declarations; unrelated JSON files cannot inflate
 the inventory through directory globbing.
 
 Run a local Lean, trust, axiom, and application audit with:

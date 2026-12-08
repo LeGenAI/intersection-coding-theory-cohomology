@@ -18,13 +18,12 @@ from datetime import datetime, timezone
 ROOT = Path(__file__).resolve().parent.parent
 CONFIGS = ROOT / "Formalization/Verification/Comparator"
 AXIOMS = {"propext", "Quot.sound", "Classical.choice"}
-SUITE_COUNT = 19
-GOAL_COUNT = 181
+SUITE_COUNT = 17
+GOAL_COUNT = 129
 SUITE_STEMS = (
     "BinaryCzKim", "BinaryRankOneNormalization", "BinaryTwoCoordinateReduction",
     "ConditionalBoxed", "Foundations", "NormForm", "PermutationEquivalence",
     "QaryEquivalence", "QaryForward", "QaryRankBoxedNormalization",
-    "QaryRankOnePairingMerge", "QaryRankOneUniversalPairing",
     "RankBoxedExtension", "RankBoxedStructure", "RepeatedBox", "RepeatedStep",
     "SplitBoxed", "SplitBoxedOrthogonality", "SplitFormTransport",
 )

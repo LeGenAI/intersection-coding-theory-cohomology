@@ -15,7 +15,7 @@ lake build
 
 The archived submitted baseline remains a proof dependency for shared
 definitions. Its former cumulative 260-hole generator is not part of the
-revision inventory; the current inventory is the 19 modular suites below.
+revision inventory; the current inventory is the 17 modular suites below.
 
 ## Manuscript audit
 
@@ -23,10 +23,10 @@ revision inventory; the current inventory is the 19 modular suites below.
 python3 comparator/verify_manuscript.py --output tmp/local-check
 ```
 
-The output directory must not already exist. The runner builds all 19
+The output directory must not already exist. The runner builds all 17
 Solutions, checks the complete production import closure for forbidden proof
 tokens, verifies the pinned dependency revisions, prints the transitive axioms
-of all 181 declarations, and reruns precisely the two application computations
+of all 129 declarations, and reruns precisely the two application computations
 used in Section 4:
 
 ```sh
@@ -35,7 +35,8 @@ python3 Formalization/Verification/Examples/check_gf13_repeated_lineage.py --che
 ```
 
 The first command checks the GF(5) chain
-`[4,2,2] -> [6,3,4] -> [8,4,4]`. The second checks the exact GF(13)
+`[4,2,2] -> [6,3,4] -> [8,4,4]` and the three small-length GF(13)
+propositions. The second checks the exact GF(13)
 `[18,9,8] <-> [20,10,10]` reduction and Kim--Lee reconstruction, together
 with the supplied complete weight distributions and their MacWilliams
 identities. These finite computations are reproducible certificates, not Lean
@@ -55,4 +56,4 @@ python3 comparator/verify_manuscript.py --output linux-check \
 
 This replays every JSON suite with NanoDA disabled and checks both Comparator's
 sandbox and Lean's default kernel. The output records input, tool, dependency,
-and log hashes plus all 181 axiom reports.
+and log hashes plus all 129 axiom reports.

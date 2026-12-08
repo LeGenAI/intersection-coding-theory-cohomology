@@ -105,7 +105,8 @@ def self_test(examples):
                     for j in range(len(g[0]))]
             expected[sum(y != 0 for y in word)] += 1
         require(distribution(g, p) == expected, "enumerator regression")
-    require(len(examples) == 2 and all(e["p"] == 5 for e in examples),
+    require(len(examples) == 5 and all(e["p"] == 5 for e in examples[:2])
+            and all(e["p"] == 13 for e in examples[2:]),
             "revision application inventory")
 
 
@@ -118,7 +119,7 @@ def main():
     data = (HERE / "applications.json").read_bytes()
     examples = json.loads(data)
     self_test(examples)
-    g6, g8 = (build(e)[1] for e in examples)
+    g6, g8 = (build(e)[1] for e in examples[:2])
     require([row[2:] for row in g8[1:]] == g6, "literal GF(5) reduction")
     g4 = [row[2:] for row in g6[1:]]
     require(rank(g4, 5) == 2 and all(dot(x, y, 5) == 0 for x in g4 for y in g4),

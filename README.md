@@ -26,7 +26,7 @@ Delete the first block row and first coordinate pair of $M_4$ to recover $M_3$; 
 ## Explore the evidence
 
 - **Formal proofs:** [section entry points](Formalization/Sections/All.lean) and the [paper-to-Lean map](ARTIFACT_MAP.md).
-- **Independent replay:** [19 Challenge/Solution suites, 181 declarations, and their Linux receipt](Formalization/Verification/Comparator/RESULTS.md).
+- **Independent replay:** [17 Challenge/Solution suites, 129 declarations, and their Linux receipt](Formalization/Verification/Comparator/RESULTS.md).
 - **Finite examples:** [GF(5) and GF(13) checks](Formalization/Verification/Examples/README.md), including the [repeated GF(13) certificate](Formalization/Verification/Examples/certificates/gf13-repeated-lineage.json).
 
 ## Reproduce

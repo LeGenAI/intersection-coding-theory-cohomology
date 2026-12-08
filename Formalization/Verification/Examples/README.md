@@ -8,9 +8,11 @@ python3 Formalization/Verification/Examples/check_applications.py --check
 python3 Formalization/Verification/Examples/check_gf13_repeated_lineage.py --check
 ```
 
-`check_applications.py` verifies the recursive GF(5) pair: full row rank, zero
-Gram matrix, complete weight distributions, MacWilliams identities, and the
-literal reductions `[4,2,2] -> [6,3,4] -> [8,4,4]`.
+`check_applications.py` verifies the recursive GF(5) pair and the three
+small-length GF(13) applications: full row rank, zero Gram matrix, complete
+weight distributions, MacWilliams identities, printed minimum-weight
+witnesses, and the literal reductions
+`[4,2,2] -> [6,3,4] -> [8,4,4]`.
 
 `check_gf13_repeated_lineage.py` reconstructs the GF(13)
 `[20,10,10]` child from its `[18,9,8]` rank-one parent. It verifies the

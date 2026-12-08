@@ -1,17 +1,17 @@
 # Manuscript verification results
 
-**PASS: complete Linux replay of 19 suites / 181 exact goals.**
+**PASS: focused local audit of 17 suites / 129 exact goals.**
 
-The focused AFM revision snapshot was replayed on Linux on 2026-08-28. Every
-Challenge/Solution suite passed statement and dependency comparison,
-Comparator's sandbox, and Lean's default kernel. The same immutable input set
-passed the production-token scan, full transitive-axiom audit, and the two
-application computations retained in Section 4.
+The v7 AFM revision snapshot was audited locally on 2026-09-05. Every retained
+Challenge/Solution suite passed Lean's default kernel together with the
+production-token scan, full transitive-axiom audit, and the two application
+computations retained in Section 4.
 
-The complete receipt is
+The earlier complete Linux replay of the broader pre-v6 inventory is retained
+for provenance at
 [`receipts/2026-08-28-afm-revision-181`](receipts/2026-08-28-afm-revision-181/README.md).
-Its `summary.json` contains the 181 axiom reports, source and tool hashes,
-dependency revisions, commands, exit statuses, and log hashes.
+It records an earlier development snapshot and is not the acceptance receipt
+for the focused 129-goal inventory.
 
 ## Exact inventory
 
@@ -27,8 +27,6 @@ dependency revisions, commands, exit statuses, and log hashes.
 | QaryEquivalence | 1 | PASS / accepted |
 | QaryForward | 21 | PASS / accepted |
 | QaryRankBoxedNormalization | 2 | PASS / accepted |
-| QaryRankOnePairingMerge | 51 | PASS / accepted |
-| QaryRankOneUniversalPairing | 1 | PASS / accepted |
 | RankBoxedExtension | 2 | PASS / accepted |
 | RankBoxedStructure | 4 | PASS / accepted |
 | RepeatedBox | 9 | PASS / accepted |
@@ -36,7 +34,7 @@ dependency revisions, commands, exit statuses, and log hashes.
 | SplitBoxed | 12 | PASS / accepted |
 | SplitBoxedOrthogonality | 12 | PASS / accepted |
 | SplitFormTransport | 3 | PASS / accepted |
-| **Total** | **181** | **All accepted** |
+| **Total** | **129** | **All accepted** |
 
 ## Trust boundary
 
@@ -55,5 +53,5 @@ dependency revisions, commands, exit statuses, and log hashes.
 
 The Chinburg--Zhang arithmetic existence theorem and the finite distance
 enumerations remain explicit mathematical and computational inputs. The
-separate reconstruction and arithmetic/four-coordinate follow-up are not part
-of this 181-goal artifact.
+focused 129-goal inventory is exactly the formalization supporting the revised
+manuscript.

@@ -1,8 +1,6 @@
 import Formalization.Sections.Binary
 import Formalization.Sections.BinaryRankOneNormalization
 import Formalization.Sections.QaryRankBoxedNormalization
-import Formalization.Sections.QaryRankOnePairingMerge
-import Formalization.Sections.QaryRankOneUniversalPairing
 import Formalization.Sections.SplitQary
 import Formalization.Sections.RankBoxed
 

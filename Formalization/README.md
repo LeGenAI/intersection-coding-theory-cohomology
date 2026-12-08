@@ -12,8 +12,6 @@
 | BinaryCzKim | 18 |
 | BinaryRankOneNormalization | 1 |
 | QaryRankBoxedNormalization | 2 |
-| QaryRankOnePairingMerge | 51 |
-| QaryRankOneUniversalPairing | 1 |
 | RankBoxedStructure | 4 |
 | RankBoxedExtension | 2 |
 | RepeatedStep | 4 |
@@ -25,7 +23,7 @@
 | BinaryTwoCoordinateReduction | 3 |
 | SplitFormTransport | 3 |
 | ConditionalBoxed | 1 |
-| **Total** | **181** |
+| **Total** | **129** |
 
 Each suite has a JSON configuration, statement-only Challenge, completed
 Solution, and transitive axiom audit. `Formalization.Sections.All` is the

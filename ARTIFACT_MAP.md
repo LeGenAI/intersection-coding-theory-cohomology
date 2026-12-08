@@ -14,13 +14,13 @@ editorial numbering changes.
 | Theorem 3.9, adapted split reduction and extension | `QaryForward` (21), `QaryEquivalence` (1) |
 | Theorem 3.12, split boxed form | `SplitBoxed` (12), `SplitBoxedOrthogonality` (12) |
 | Theorem 3.13, conditional boxed normalization | `ConditionalBoxed` (1) |
-| Theorem 3.15, universal rank-one normal form after scalar-coordinate permutation | `QaryRankOnePairingMerge` (51), `QaryRankOneUniversalPairing` (1) |
-| Supporting rank-boxed existence, restriction, extension, and repeated-step identities | `QaryRankBoxedNormalization` (2), `RankBoxedStructure` (4), `RankBoxedExtension` (2), `RepeatedStep` (4), `RepeatedBox` (9) |
+| Theorem 3.15, universal rank-`r` boxed normal form for a fixed pairing | `QaryRankBoxedNormalization` (2), `RankBoxedStructure` (4) |
+| Supporting rank-boxed restriction, extension, and repeated-step identities | `RankBoxedExtension` (2), `RepeatedStep` (4), `RepeatedBox` (9) |
 | Binary two-coordinate reduction and universal normalization interfaces | `BinaryTwoCoordinateReduction` (3), `BinaryRankOneNormalization` (1) |
-| Examples 4.1--4.2 | `applications.json`, `check_applications.py`, and generated result data |
-| Example 4.3 | `check_gf13_repeated_lineage.py`, its source/receipt/results, and `certificates/gf13-repeated-lineage.json` |
+| Propositions 4.1--4.5 | `applications.json`, `check_applications.py`, and generated result data |
+| Proposition 4.6 | `check_gf13_repeated_lineage.py`, its source/receipt/results, and `certificates/gf13-repeated-lineage.json` |
 
-The inventory is exactly **19 suites / 181 distinct declarations**. Every
+The inventory is exactly **17 suites / 129 distinct declarations**. Every
 suite has one statement-side Challenge, one completed Solution, one JSON
 configuration, and a transitive axiom audit. The only retained application
 files are those required by the focused Section 4.
