@@ -39,3 +39,7 @@ python3 comparator/verify_manuscript.py --output tmp/local-check
 ```
 
 See [BUILD.md](BUILD.md) for the pinned environment and full Comparator replay.
+
+## Licence
+
+Apache License 2.0 ([LICENSE](LICENSE)).
