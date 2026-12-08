@@ -280,19 +280,15 @@ theorem rankBoxedRowSpace_le_orthogonal {k r : ℕ}
   intro w hw
   refine Submodule.span_induction
     (p := fun z _ =>
-      (rankBoxRowBilin (K := K) (k := k) (r := r)).IsOrtho z (R i))
+      (rankBoxRowBilin (K := K) (k := k) (r := r)) z (R i) = 0)
     ?_ ?_ ?_ ?_ hw
   · rintro _ ⟨j, rfl⟩
-    rw [LinearMap.BilinForm.isOrtho_def, rankBoxRowBilin_apply]
+    rw [rankBoxRowBilin_apply]
     exact hR j i
-  · simpa using
-      (LinearMap.BilinForm.isOrtho_zero_left
-        (B := rankBoxRowBilin (K := K) (k := k) (r := r)) (x := R i))
+  · simp
   · intro x y hx hy hx0 hy0
-    rw [LinearMap.BilinForm.isOrtho_def] at hx0 hy0 ⊢
     simp [hx0, hy0]
   · intro a x hx hx0
-    rw [LinearMap.BilinForm.isOrtho_def] at hx0 ⊢
     simp [hx0]
 
 /-- Orthogonality plus independence is the intrinsic forward self-duality
@@ -707,7 +703,8 @@ nonvanishing of its single scalar.  This statement is field-independent. -/
 theorem rankOne_core_fullRank_iff (d : K) :
     RankBoxCoreFullRank
         (fun (_ : Fin 1) (_ : Fin 1) => d) ↔ d ≠ 0 := by
-  rw [RankBoxCoreFullRank, Matrix.det_fin_one]
+  show Matrix.det (Matrix.of fun (_ : Fin 1) (_ : Fin 1) => d) ≠ 0 ↔ d ≠ 0
+  rw [Matrix.det_fin_one, Matrix.of_apply]
 
 /-- A unit-normalized rank-one core is automatically full rank over every
 field, not only in characteristic two. -/

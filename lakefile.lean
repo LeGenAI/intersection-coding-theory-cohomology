@@ -5,7 +5,7 @@ package «buildingup-paper-submission» where
 
 require mathlib from git
   "https://github.com/leanprover-community/mathlib4.git" @
-  "1f3cdaa7a7f82a2e521d285b11e261110e1e1962"
+  "fc4f59e577feb1a4956671bc04ac18aaaf8cd842" -- Mathlib v4.36.0
 
 /-- Modular components, section entry points, and verification modules. -/
 @[default_target]

@@ -49,7 +49,7 @@ theorem paper_conditional_boxed_normalization_exact
     have hj : R j ∈ (splitBlockRowBilin (K := K) (m := m)).orthogonal C :=
       hC ▸ hmem j
     have h := (LinearMap.BilinForm.mem_orthogonal_iff.mp hj) (R i) (hmem i)
-    simpa [LinearMap.BilinForm.isOrtho_def, hR] using h
+    simpa [hR] using h
   refine ⟨hR, ?_, ?_, ?_, ?_⟩
   · intro i
     have h := horth (some i) (some i)

@@ -63,7 +63,7 @@ theorem qaryBlockBilin_separatingLeft {ι : Type*}
   intro R hR
   funext i q
   have h := hR (Pi.single i (Pi.single q (1 : K)))
-  simp [qaryBlockBilin, qaryBlockInner, splitBlockInner, dot,
+  simp [qaryBlockBilin_apply, qaryBlockInner, splitBlockInner, dot,
     Pi.single_apply] at h
   rw [Fintype.sum_eq_single i (fun x hx => by simp [hx])] at h
   fin_cases q <;> simpa [Pi.single_apply] using h
@@ -215,7 +215,9 @@ theorem exists_coordinatePivotBasisData {n : ℕ}
   let sigma : RankBoxIndex k r ≃ Fin n :=
     (Equiv.sumCongr epivot erest).trans (Equiv.Set.sumCompl T)
   have hk_add_r : k + r = n := by
-    simpa [RankBoxIndex] using Fintype.card_congr sigma
+    have h := Fintype.card_congr sigma
+    simp only [RankBoxIndex, Fintype.card_sum, Fintype.card_fin] at h
+    exact h
   have hsigma_pivot : ∀ j, sigma (.inl j) = pivot j := by
     intro j
     rfl

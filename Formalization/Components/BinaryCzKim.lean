@@ -95,10 +95,9 @@ theorem buildRowsBin_tail_linearIndependent
     LinearIndependent K G := by
   have hsucc :
       LinearIndependent K (fun i : Fin m ↦ buildRowsBin x G (Fin.succ i)) := by
-    simpa only [Function.comp_apply] using
-      hbuild.comp Fin.succ (Fin.succ_injective m)
+    exact hbuild.comp Fin.succ (Fin.succ_injective m)
   have himage : LinearIndependent K (buildSuccBinLinear x ∘ G) := by
-    simpa only [Function.comp_apply, buildRowsBin_succ_eq_buildSuccBinLinear] using hsucc
+    exact hsucc
   exact LinearIndependent.of_comp (buildSuccBinLinear x) himage
 
 theorem buildRows_one_eq_buildRowsBin [CharP K 2]
@@ -131,7 +130,8 @@ theorem paper_binary_kim_building_up_exact [CharP K 2]
   have hdim : Module.finrank K ↥(rowSpace G) = m := by omega
   have hlin : LinearIndependent K G := by
     apply linearIndependent_iff_card_eq_finrank_span.mpr
-    simpa [rowSpace] using hdim.symm
+    rw [Fintype.card_fin]
+    exact hdim.symm
   have htwo : (2 : K) = 0 := CharP.cast_eq_zero K 2
   have hneg_one : (-1 : K) = 1 := by
     apply neg_eq_iff_add_eq_zero.mpr
@@ -156,7 +156,6 @@ theorem isSelfOrthogonal_map_of_isFormIsometry
     apply (LinearMap.BilinForm.mem_orthogonal_iff).2
     intro _ hw
     rcases hw with ⟨u, hu, rfl⟩
-    rw [LinearMap.BilinForm.isOrtho_def]
     change B𝓌 (e u) (e v) = 0
     rw [he u v]
     have hvOrth : v ∈ Bᵥ.orthogonal L := hL ▸ hv
@@ -168,7 +167,6 @@ theorem isSelfOrthogonal_map_of_isFormIsometry
     intro u hu
     have heu : e u ∈ L.map e.toLinearMap := ⟨u, hu, rfl⟩
     have hwu := (LinearMap.BilinForm.mem_orthogonal_iff.mp hw) (e u) heu
-    rw [LinearMap.BilinForm.isOrtho_def] at hwu ⊢
     calc
       Bᵥ u (e.symm w) = B𝓌 (e u) (e (e.symm w)) := (he u (e.symm w)).symm
       _ = B𝓌 (e u) w := by simp
@@ -186,7 +184,8 @@ theorem boxedFamily_linearIndependent_of_paperSelfDualCode
   have hdim : Module.finrank K ↥(rowSpace (boxedFamily x Y G)) = m + 1 := by
     omega
   apply linearIndependent_iff_card_eq_finrank_span.mpr
-  simpa [rowSpace] using hdim.symm
+  rw [Fintype.card_fin]
+  exact hdim.symm
 
 theorem boxedFamily_tail_paperSelfDualCode [CharP K 2]
     {m : ℕ} {x : Fin (2 * m) → K} {Y : Fin m → K}
@@ -206,8 +205,8 @@ theorem boxedFamily_tail_paperSelfDualCode [CharP K 2]
   refine ⟨?_, ?_⟩
   · exact rowSpace_le_orthogonal_of_pairwiseOrthogonal (K := K)
       (boxedFamily_tail_pairwiseOrthogonal horth)
-  · rw [show Module.finrank K ↥(rowSpace G) = m by
-        simpa [rowSpace] using finrank_span_eq_card hlinG,
+  · rw [show Module.finrank K ↥(rowSpace G) = m from
+        (finrank_span_eq_card hlinG).trans (Fintype.card_fin m),
       Module.finrank_fintype_fun_eq_card, Fintype.card_fin]
 
 /-- Correct paper-facing binary theorem.  It keeps the cohomological form and

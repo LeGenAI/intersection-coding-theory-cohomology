@@ -105,8 +105,8 @@ theorem flattenRows_linearIndependent {k r : ℕ}
     LinearIndependent K (flattenRows R) := by
   have hinj : Function.Injective (flattenLinearMap (K := K) (k := k) (r := r)) := by
     intro x y h
-    have := congrArg unflattenRow h
-    simpa [flattenLinearMap] using this
+    have h' : flattenRow x = flattenRow y := h
+    simpa using congrArg unflattenRow h'
   exact (hR.map' flattenLinearMap (LinearMap.ker_eq_bot.mpr hinj)).comp
     finSumFinEquiv.symm finSumFinEquiv.symm.injective
 
@@ -115,8 +115,8 @@ theorem scalar_selfDual {m n : ℕ} (G : Matrix (Fin m) (Fin n) K)
     paperSelfDualCode (rowSpace G) := by
   apply paperSelfDualCode_iff_totallyIsotropic_and_finrank_half.mpr
   refine ⟨rowSpace_le_orthogonal_of_pairwiseOrthogonal ho, ?_⟩
-  rw [show Module.finrank K (rowSpace G) = m by
-    simpa [rowSpace] using finrank_span_eq_card hli]
+  rw [show Module.finrank K (rowSpace G) = m from
+    (finrank_span_eq_card hli).trans (Fintype.card_fin m)]
   simpa using hn
 
 theorem flattenRows_selfDual {k r : ℕ}
@@ -132,7 +132,7 @@ theorem bordered_linearIndependent {m n : ℕ} (c p : K) (rho : Fin n → K)
     (hG : LinearIndependent K G) :
     LinearIndependent K (borderedRows c p rho gamma G) := by
   classical
-  rw [Fintype.linearIndependent_iff]
+  refine Fintype.linearIndependent_iff.mpr ?_
   intro a ha i
   have h0 := congrFun ha (Fin.castAdd n (0 : Fin 2))
   have h1 := congrFun ha (Fin.castAdd n (1 : Fin 2))

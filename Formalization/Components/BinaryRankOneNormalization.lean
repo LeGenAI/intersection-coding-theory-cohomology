@@ -62,8 +62,7 @@ theorem flattenRankBoxedRows_linearIndependent {k r : ℕ}
   let e := flattenRankBoxLinearEquiv (K := K) (k := k) (r := r)
   have hmap : LinearIndependent K (e ∘ R) :=
     LinearIndependent.map' hR e.toLinearMap (LinearEquiv.ker e)
-  simpa [flattenRankBoxedRows, Function.comp_def] using
-    hmap.comp finSumFinEquiv.symm finSumFinEquiv.symm.injective
+  exact hmap.comp finSumFinEquiv.symm finSumFinEquiv.symm.injective
 
 /-- In characteristic two, self-orthogonality forces the coordinate sum of
 every codeword to vanish. -/
@@ -84,14 +83,13 @@ theorem allOnes_mem_of_paperSelfDualCode [CharP K 2]
   rw [hC]
   apply (LinearMap.BilinForm.mem_orthogonal_iff).2
   intro v hv
-  rw [LinearMap.BilinForm.isOrtho_def]
   change dot v (allOnes (K := K) n) = 0
   have hvself : dot v v = 0 := by
     have hvorth :
         v ∈ (dotBilin (K := K) (n := n)).orthogonal C := hC ▸ hv
     have hvv :=
       (LinearMap.BilinForm.mem_orthogonal_iff.mp hvorth) v hv
-    simpa [LinearMap.BilinForm.isOrtho_def] using hvv
+    simpa using hvv
   simpa [dot, allOnes] using
     sum_eq_zero_of_dot_self_eq_zero v hvself
 
@@ -241,8 +239,8 @@ theorem binaryCzRankOneFinRows_paperSelfDualCode {k : ℕ}
     (K := ZMod 2) (C := rowSpace (binaryCzRankOneFinRows b))).2
   refine ⟨rowSpace_le_orthogonal_of_pairwiseOrthogonal horthFlat, ?_⟩
   rw [show Module.finrank (ZMod 2)
-          ↥(rowSpace (binaryCzRankOneFinRows b)) = k + 1 by
-        simpa [rowSpace] using finrank_span_eq_card hlinFlat,
+          ↥(rowSpace (binaryCzRankOneFinRows b)) = k + 1 from
+        (finrank_span_eq_card hlinFlat).trans (Fintype.card_fin _),
     Module.finrank_fintype_fun_eq_card, Fintype.card_fin]
 
 @[simp] theorem binaryHeadDefectLinear_apply
@@ -281,7 +279,7 @@ theorem binaryShorteningMap_injective
       have hxorth : x ∈
           (dotBilin (K := ZMod 2) (n := 2 + n)).orthogonal C := hC ▸ hxC
       have h := (LinearMap.BilinForm.mem_orthogonal_iff.mp hxorth) v hvC
-      simpa [LinearMap.BilinForm.isOrtho_def, dot_comm] using h
+      simpa [dot_comm] using h
     have hv1 : (v : Fin (2 + n) → ZMod 2) 1 = 0 := by
       rw [← prepend2_head_splitTail (K := ZMod 2) x,
         ← prepend2_head_splitTail (K := ZMod 2)
@@ -303,7 +301,7 @@ theorem binaryShorteningMap_injective
   intro v w hvw
   apply sub_eq_zero.mp
   apply zero_of (v - w)
-  simpa using congrArg (fun z => z - binaryShorteningMap C w) hvw
+  exact (map_sub (binaryShorteningMap C) v w).trans (sub_eq_zero.mpr hvw)
 
 /-- The two-coordinate reduction at an oriented `01` pivot is again a
 binary self-dual code.  This is the dimension-and-orthogonality step in the
@@ -377,13 +375,13 @@ theorem binaryShortenedCode_paperSelfDualCode
       rw [hfdim] at hrank
       rw [Module.finrank_fintype_fun_eq_card, Fintype.card_fin] at hchar
       omega
-    let s : binaryShorteningDomain C →ₗ[ZMod 2] (Fin n → ZMod 2) :=
-      binaryShorteningMap C
+    let s := binaryShorteningMap (K := ZMod 2) C
     have hinj : Function.Injective s :=
       binaryShorteningMap_injective hC hxC hx0 hx1
     have hshortRank := LinearMap.finrank_range_add_finrank_ker
-      (K := ZMod 2) s
-    have hker : s.ker = ⊥ := LinearMap.ker_eq_bot.mpr hinj
+      (K := ZMod 2) (V := binaryShorteningDomain (K := ZMod 2) C) s
+    have hker : s.ker = ⊥ :=
+      (LinearMap.ker_eq_bot (M := binaryShorteningDomain (K := ZMod 2) C)).mpr hinj
     rw [hker] at hshortRank
     simp at hshortRank
     change 2 * Module.finrank (ZMod 2) s.range =
@@ -417,7 +415,7 @@ theorem orientedPivot_reconstructs_from_shortening
     have hpOrth : p ∈
         (dotBilin (K := ZMod 2) (n := 2 + 2 * m)).orthogonal C := hC ▸ hpC
     have h := (LinearMap.BilinForm.mem_orthogonal_iff.mp hpOrth) p hpC
-    simpa [LinearMap.BilinForm.isOrtho_def] using h
+    simpa using h
   have hzNorm : dot z z = 1 := by
     rw [← prepend2_head_splitTail (K := ZMod 2) p,
       dot_prepend2_prepend2, hp0, hp1] at hpSelf
@@ -457,7 +455,7 @@ theorem orientedPivot_reconstructs_from_shortening
             (dotBilin (K := ZMod 2) (n := 2 + 2 * m)).orthogonal C :=
           hC ▸ hpC
         have h := (LinearMap.BilinForm.mem_orthogonal_iff.mp hpOrth) v hvC
-        simpa [LinearMap.BilinForm.isOrtho_def, dot_comm] using h
+        simpa [dot_comm] using h
       have hcoeff : (v : Fin (2 + 2 * m) → ZMod 2) 0 =
           dot z (G i) := by
         rw [← prepend2_head_splitTail (K := ZMod 2) p,
@@ -508,7 +506,7 @@ theorem binarySelfDualCode_has_rankOneNormalForm_lengthTwo
       ext v
       constructor
       · rintro ⟨y, hy, rfl⟩
-        simpa [coordinatePermuteLinearEquiv, permuteVec] using hy
+        exact hy
       · intro hv
         exact ⟨v, hv, by rfl⟩
     rw [hperm]

@@ -218,8 +218,8 @@ theorem systematicRows_selfDual_iff_pairwiseOrthogonal
     constructor
     · exact rowSpace_le_orthogonal_of_pairwiseOrthogonal horth
     · have hlin := systematicRows_linearIndependent A
-      rw [show Module.finrank K ↥(rowSpace (systematicRows A)) = k by
-          simpa [rowSpace] using finrank_span_eq_card hlin,
+      rw [show Module.finrank K ↥(rowSpace (systematicRows A)) = k from
+          (finrank_span_eq_card hlin).trans (Fintype.card_fin k),
         Module.finrank_fintype_fun_eq_card, Fintype.card_fin]
       omega
 

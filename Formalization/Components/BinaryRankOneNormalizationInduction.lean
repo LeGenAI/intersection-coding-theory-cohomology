@@ -506,7 +506,7 @@ theorem binaryUnorientedCorrectedExtensionRows_pairwiseOrthogonal {k : ℕ}
   have hj := binaryUnorientedCorrectedExtensionRows_mem Z R j
   have hjorth := hle hj
   have h := (LinearMap.BilinForm.mem_orthogonal_iff.mp hjorth) _ hi
-  simpa [LinearMap.BilinForm.isOrtho_def, rankBoxRowBilin_apply] using h
+  simpa [rankBoxRowBilin_apply] using h
 
 @[simp] theorem splitBlockInner_blockSwap (A B : SplitBlock (ZMod 2)) :
     splitBlockInner (blockSwap A) (blockSwap B) = splitBlockInner A B := by
@@ -1108,7 +1108,7 @@ theorem orientedPivot_complement_tail_norm {n : ℕ}
     have hpOrth : p ∈
         (dotBilin (K := ZMod 2) (n := 2 + n)).orthogonal C := hC ▸ hpC
     have h := (LinearMap.BilinForm.mem_orthogonal_iff.mp hpOrth) p hpC
-    simpa [LinearMap.BilinForm.isOrtho_def] using h
+    simpa using h
   rw [← prepend2_head_splitTail (K := ZMod 2) p,
     dot_prepend2_prepend2, hp0, hp1] at hpSelf
   simpa [p, z, CharTwo.neg_eq] using eq_neg_of_add_eq_zero_right hpSelf

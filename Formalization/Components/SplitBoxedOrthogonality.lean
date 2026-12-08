@@ -176,19 +176,15 @@ theorem splitBoxedRowSpace_le_orthogonal
   intro w hw
   refine Submodule.span_induction
     (p := fun z _ =>
-      (splitBlockRowBilin (K := K) (m := m)).IsOrtho z (R i))
+      (splitBlockRowBilin (K := K) (m := m)) z (R i) = 0)
     ?_ ?_ ?_ ?_ hw
   · rintro _ ⟨j, rfl⟩
-    rw [LinearMap.BilinForm.isOrtho_def, splitBlockRowBilin_apply]
+    rw [splitBlockRowBilin_apply]
     exact hR j i
-  · simpa using
-      (LinearMap.BilinForm.isOrtho_zero_left
-        (B := splitBlockRowBilin (K := K) (m := m)) (x := R i))
+  · simp
   · intro x y hx hy hx0 hy0
-    rw [LinearMap.BilinForm.isOrtho_def] at hx0 hy0 ⊢
     simp [hx0, hy0]
   · intro t x hx hx0
-    rw [LinearMap.BilinForm.isOrtho_def] at hx0 ⊢
     simp [hx0]
 
 /-- Self-duality of the exact boxed row space in its `2(m+1)` split

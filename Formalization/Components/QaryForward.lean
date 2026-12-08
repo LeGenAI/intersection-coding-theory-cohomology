@@ -33,10 +33,9 @@ theorem buildRows_tail_linearIndependent
     LinearIndependent K G := by
   have hsucc :
       LinearIndependent K (fun i : Fin m ↦ buildRows x c G (Fin.succ i)) := by
-    simpa only [Function.comp_apply] using
-      hbuild.comp Fin.succ (Fin.succ_injective m)
+    exact hbuild.comp Fin.succ (Fin.succ_injective m)
   have himage : LinearIndependent K (buildSuccLinear x c ∘ G) := by
-    simpa only [Function.comp_apply, buildRows_succ_eq_buildSuccLinear] using hsucc
+    exact hsucc
   exact LinearIndependent.of_comp (buildSuccLinear x c) himage
 
 theorem buildRows_linearIndependent_iff
@@ -101,7 +100,8 @@ theorem paper_qary_kim_lee_building_up_exact
     omega
   have hlin : LinearIndependent K G := by
     apply linearIndependent_iff_card_eq_finrank_span.mpr
-    simpa [rowSpace] using hdim.symm
+    rw [Fintype.card_fin]
+    exact hdim.symm
   have heven : Even (2 * m) := by
     exact ⟨m, by omega⟩
   have hcard : m + 1 = (2 * m + 2) / 2 := by
@@ -117,7 +117,7 @@ theorem rowSpace_finrank_of_linearIndependent
     {m n : ℕ} {G : Fin m → Fin n → K}
     (hG : LinearIndependent K G) :
     Module.finrank K ↥(rowSpace G) = m := by
-  simpa [rowSpace] using finrank_span_eq_card hG
+  exact (finrank_span_eq_card hG).trans (Fintype.card_fin m)
 
 /-- The corrected dimension step: extended-row independence first gives tail
 independence, and only then gives the dimension of the parent row space. -/
@@ -227,7 +227,8 @@ theorem qaryAdaptedFamily_linearIndependent_of_paperSelfDualCode
       Module.finrank K ↥(rowSpace (qaryAdaptedFamily x c Y G)) = m + 1 := by
     omega
   apply linearIndependent_iff_card_eq_finrank_span.mpr
-  simpa [rowSpace] using hdim.symm
+  rw [Fintype.card_fin]
+  exact hdim.symm
 
 theorem qaryAdaptedFamily_tail_paperSelfDualCode
     {m : ℕ} {x : Fin (2 * m) → K} {c : K}

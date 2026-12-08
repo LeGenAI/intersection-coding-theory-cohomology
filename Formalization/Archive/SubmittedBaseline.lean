@@ -180,9 +180,8 @@ def rowMatrix {m n : ℕ} (R : Fin m → Fin n → K) : Matrix (Fin m) (Fin n) K
 theorem rowMatrix_mul_transpose_apply
     {m n : ℕ} (R : Fin m → Fin n → K) (i j : Fin m) :
     (rowMatrix R * (rowMatrix R).transpose) i j = dot (R i) (R j) := by
-  unfold rowMatrix dot
   rw [Matrix.mul_apply]
-  simp
+  rfl
 
 def rowSpace {m n : ℕ} (R : Fin m → Fin n → K) : Submodule K (Fin n → K) :=
   Submodule.span K (Set.range R)
@@ -261,22 +260,17 @@ theorem row_mem_dotBilin_orthogonal_of_pairwise_zero
   rw [LinearMap.BilinForm.mem_orthogonal_iff]
   intro w hw
   rw [rowSpace] at hw
-  refine Submodule.span_induction (p := fun z _ => (dotBilin (K := K) (n := n)).IsOrtho z (R i))
+  refine Submodule.span_induction (p := fun z _ => (dotBilin (K := K) (n := n)) z (R i) = 0)
     ?_ ?_ ?_ ?_ hw
   · intro y hy
     rcases hy with ⟨j, rfl⟩
-    rw [LinearMap.BilinForm.isOrtho_def]
     simpa [dotBilin, hR j i]
-  · simpa using
-      (LinearMap.BilinForm.isOrtho_zero_left
-        (B := dotBilin (K := K) (n := n)) (x := R i))
+  · simp
   · intro x y hx hy hx0 hy0
-    rw [LinearMap.BilinForm.isOrtho_def] at hx0 hy0 ⊢
     have hx0' : dot x (R i) = 0 := by simpa [dotBilin] using hx0
     have hy0' : dot y (R i) = 0 := by simpa [dotBilin] using hy0
     simpa [dotBilin, dot_add_left, hx0', hy0']
   · intro a x hx hx0
-    rw [LinearMap.BilinForm.isOrtho_def] at hx0 ⊢
     have hx0' : dot x (R i) = 0 := by simpa [dotBilin] using hx0
     simpa [dotBilin, dot_smul_left, hx0']
 
@@ -318,7 +312,7 @@ theorem pairwiseOrthogonal_iff_rowSpace_le_orthogonal
       exact hC (mem_rowSpace R i)
     rw [LinearMap.BilinForm.mem_orthogonal_iff] at hi
     have hj : R j ∈ rowSpace R := mem_rowSpace R j
-    simpa [LinearMap.BilinForm.isOrtho_def, dotBilin, dot_comm] using hi (R j) hj
+    simpa [dotBilin, dot_comm] using hi (R j) hj
 
 theorem dot_pi_single_single
     {n : ℕ} (i j : Fin n) (a b : K) :
@@ -791,7 +785,6 @@ theorem seedRows_orthogonal_le_rowSpace
     funext i
     have hi := hv (seedRows (K := K) (n := n) c i)
       (mem_rowSpace (seedRows (K := K) (n := n) c) i)
-    rw [LinearMap.BilinForm.isOrtho_def] at hi
     rw [← append_leftHalf_rightHalf (K := K) v] at hi
     have hi' :
         dot (Fin.append (leftHalf (K := K) v) (rightHalf (K := K) v))
@@ -993,7 +986,7 @@ theorem prepend2_on_isotropic_line_eq_ri_iff
   constructor
   · intro h
     have h0 := congrArg (fun v : Fin (2 + n) → K => v 0) h
-    simpa [ri, prepend2, head2] using h0
+    simpa [ri] using h0
   · intro h
     funext j
     refine Fin.addCases ?_ ?_ j
@@ -1927,7 +1920,7 @@ theorem buildRows_linearIndependent_of_linearIndependent
     have : c = 0 := by
       simpa [r0, mul_one] using hprop.symm
     exact hc0 this
-  simpa [S, buildRows] using LinearIndependent.fin_cons hsuccLin hnotmem
+  exact LinearIndependent.finCons hsuccLin hnotmem
 
 theorem buildRows_finrank_of_linearIndependent
     {m n : ℕ} {x : Fin n → K} {c : K} {G : Fin m → Fin n → K}
@@ -2855,8 +2848,7 @@ theorem headAlignCodeEquiv_to_headAlignmentCodeEquiv
     HeadAlignmentCodeEquiv (K := K) c R S := by
   refine ⟨headAlignLinearEquiv (K := K) (n := n) c hc,
     headAlignLinearEquiv_isHeadAlignmentWitness (K := K) (n := n) hc, ?_⟩
-  simpa [HeadAlignmentCodeEquiv, HeadAlignCodeEquiv, linearEquivFamily,
-    headAlignLinearEquiv, headAlignFamily] using h
+  exact h
 
 theorem headAlignCodeEquiv_to_splitIsometryCodeEquiv
     {m₁ m₂ n : ℕ} [Fact ((2 : K) ≠ 0)] {c : K}
@@ -2866,8 +2858,7 @@ theorem headAlignCodeEquiv_to_splitIsometryCodeEquiv
     SplitIsometryCodeEquiv (K := K) c R S := by
   refine ⟨headAlignLinearEquiv (K := K) (n := n) c hc,
     headAlignLinearEquiv_isSplitIsometryWitness (K := K) (n := n) hc, ?_⟩
-  simpa [SplitIsometryCodeEquiv, HeadAlignCodeEquiv, linearEquivFamily,
-    headAlignLinearEquiv, headAlignFamily] using h
+  exact h
 
 theorem headAlignCodeEquiv_to_ambientLinearCodeEquiv
     {m₁ m₂ n : ℕ} [Fact ((2 : K) ≠ 0)] {c : K}
@@ -2876,9 +2867,7 @@ theorem headAlignCodeEquiv_to_ambientLinearCodeEquiv
     (h : HeadAlignCodeEquiv (K := K) c R S) :
     AmbientLinearCodeEquiv (K := K) R S := by
   refine ⟨headAlignLinearEquiv (K := K) (n := n) c hc, ?_⟩
-  simpa [AmbientLinearCodeEquiv, HeadAlignCodeEquiv, linearEquivFamily,
-    headAlignLinearEquiv, headAlignFamily]
-    using h
+  exact h
 
 theorem reverseSplitEquiv_to_ambientLinearCodeEquiv
     {m n : ℕ} [Fact ((2 : K) ≠ 0)] {c : K}
@@ -3043,7 +3032,7 @@ theorem codeEquiv_of_sameCode
     {R : Fin m₁ → Fin n → K} {S : Fin m₂ → Fin n → K}
     (h : SameCode R S) : CodeEquiv R S := by
   refine ⟨Equiv.refl (Fin n), ?_⟩
-  simpa [CodeEquiv, SameCode, permuteFamily, permuteVec] using h
+  exact h
 
 theorem codeEquiv_refl {m n : ℕ} (R : Fin m → Fin n → K) : CodeEquiv R R := by
   exact codeEquiv_of_sameCode (sameCode_refl R)
