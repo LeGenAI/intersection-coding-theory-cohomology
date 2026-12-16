@@ -1,0 +1,22 @@
+name: Lean
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: lake build
+        uses: leanprover/lean-action@v1
+        with:
+          build-args: "Formalization Formalization.Verification.Examples.ConcreteCodes"
+          use-mathlib-cache: true
+          use-github-cache: false
