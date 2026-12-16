@@ -4,6 +4,7 @@ Formal proofs and reproducible computations for
 [*Formalizing building-up constructions of self-dual codes through isotropic lines in Lean*](https://arxiv.org/abs/2604.08485).
 
 [![Paperlane Lean: builds](https://pragyaangaur.dev/Paperlane/lean/LeGenAI/intersection-coding-theory-cohomology.svg)](https://pragyaangaur.dev/Paperlane/lean/LeGenAI/intersection-coding-theory-cohomology.html)
+[![cLEANsheet Verified: Gold](https://img.shields.io/badge/cLEANsheet_Verified-Gold-D4AF37?style=flat-square)](https://anrgusc.github.io/cLEANsheet/?repo=LeGenAI%2Fintersection-coding-theory-cohomology&ref=1614f147938d5514cfb58ce666aa6ca2171c04ab&arxiv=2604.08485)
 
 <p align="center">
   <img src="assets/gf5-building-up.gif" width="960" alt="The paper's exact GF(5) block matrices grow from a self-dual [4,2,2] code to [6,3,4] and [8,4,4]; each new matrix retains its parent in the lower-right blocks.">
@@ -30,7 +31,8 @@ Delete the first block row and first coordinate pair of $M_4$ to recover $M_3$; 
 - **Formal proofs:** [section entry points](Formalization/Sections/All.lean) and the [paper-to-Lean map](ARTIFACT_MAP.md).
 - **Verification report:** [VERIFICATION.md](VERIFICATION.md): the Linux Comparator replay of 17 suites with 129 declarations, their axioms, what Lean does not check, and links to the lines of the logs.
 - **Independent replay:** [17 Challenge/Solution suites, 129 declarations, and their Linux receipt](Formalization/Verification/Comparator/RESULTS.md).
-- **Independent build check:** [Paperlane](https://pragyaangaur.dev/Paperlane/lean/LeGenAI/intersection-coding-theory-cohomology.html) rebuilds the default branch from a clean clone with `lake build`, counts `sorry` and lists the axioms of every theorem (the badge above). It does not compare the Lean statements with the paper; the Comparator replay in [VERIFICATION.md](VERIFICATION.md) does.
+- **Independent build check:** [Paperlane](https://pragyaangaur.dev/Paperlane/lean/LeGenAI/intersection-coding-theory-cohomology.html) rebuilds the default branch from a clean clone with `lake build`, counts `sorry` and lists the axioms of every theorem (the first badge above). It does not compare the Lean statements with the paper; the Comparator replay in [VERIFICATION.md](VERIFICATION.md) does.
+- **Second build check:** [cLEANsheet](https://anrgusc.github.io/cLEANsheet/?repo=LeGenAI%2Fintersection-coding-theory-cohomology&ref=1614f147938d5514cfb58ce666aa6ca2171c04ab&arxiv=2604.08485) built commit `1614f14` offline in a clean environment and found only the standard Lean axioms (the second badge above). Commit `333da97` adds the examples and the table below and changes no existing Lean file; its [static check](https://anrgusc.github.io/cLEANsheet/?repo=LeGenAI%2Fintersection-coding-theory-cohomology&ref=333da972b5ceb2a3f56e30368245ee71b451bd2f&arxiv=2604.08485) reports no warnings. cLEANsheet does not compare the Lean statements with the paper either.
 - **Hypotheses checked on examples:** [ConcreteCodes.lean](Formalization/Verification/Examples/ConcreteCodes.lean) gives concrete codes that satisfy all hypotheses of the Lean statements of Theorems 3.4, 3.9, 3.12, 3.13 and 3.15, so none of these statements is vacuous.
 - **Finite examples:** [GF(5) and GF(13) checks](Formalization/Verification/Examples/README.md), including the [repeated GF(13) certificate](Formalization/Verification/Examples/certificates/gf13-repeated-lineage.json).
 
